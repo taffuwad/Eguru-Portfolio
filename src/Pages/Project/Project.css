@@ -10,4 +10,11 @@
         
     }
 }
+.pCard{
+    transition: 0.7s ease;
+}
 
+.mainCard:hover .pCard{
+    filter: blur(11px) brightness(50%);
+    
+}

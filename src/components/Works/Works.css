@@ -59,9 +59,10 @@
 }
 
 .see-more-con {
-  display: flex;
+  display: none;
   justify-content: center;
   padding-top: clamp(0.5rem, 2vw, 1.5rem);
+  
 }
 
 

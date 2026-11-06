@@ -16,7 +16,7 @@ const Works = () => {
       </header>
       <ProCards />
       <ProCard2 />
-      <div onClick={() => navigate("/projects")} className="see-more-con">
+      <div onClick={() => navigate("/projects")} className="see-more-con ">
         <PlantButton
           className="see-more-button"
           data-scroll
