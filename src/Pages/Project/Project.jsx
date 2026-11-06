@@ -5,21 +5,39 @@ import ProjectCard from './ProjectCard'
 import Navbar from '../../components/Navbar/Navbar'
 import End from '../../components/End/End'
 import vid1 from '../../assets/videos/vid1.mp4'
+
+
+import realEs from '../../assets/display-ui-images/real-estate.jpg'
+import apart from '../../assets/display-ui-images/apartment.jpg'
+import barber from '../../assets/display-ui-images/barber.jpg'
+import gymImg from '../../assets/display-ui-images/gym.jpg'
+import houseCl from '../../assets/display-ui-images/houseCleaning.jpg'
+import shopImg from '../../assets/display-ui-images/shop.jpg'
+import badminton from '../../assets/display-ui-images/badminton.jpg'
+import restu from '../../assets/display-ui-images/resturent.jpg'
+
 import './Project.css'
 
 
 const Projects = () => {
 
   const projects = [{
-    image1: 'https://k72.ca/uploads/caseStudies/PJC/Thumbnails/PJC_SiteK72_Thumbnail_1280x960-1280x960.jpg',
-    image2: 'https://k72.ca/uploads/caseStudies/WIDESCAPE/WS---K72.ca---Thumbnail-1280x960.jpg'
+    image1: realEs,
+    image2: apart
   }, {
-    image1: 'https://k72.ca/uploads/caseStudies/OKA/OKA_thumbnail-1280x960.jpg',
-    image2: 'https://k72.ca/uploads/caseStudies/Opto/thumbnailimage_opto-1280x960.jpg'
+    image1: barber,
+    image2: gymImg
   }, {
-    image1: 'https://plus.unsplash.com/premium_photo-1774404553612-32e2dfeb7603?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
-    image2: 'https://plus.unsplash.com/premium_photo-1774404553664-60a58a7a4075?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
-  }]
+    image1: houseCl,
+    image2: shopImg
+  }, {
+    image1: badminton,
+    image2: restu
+  }, {
+    image1: houseCl,
+    image2: shopImg
+  }
+]
 
 
   gsap.registerPlugin(ScrollTrigger)
