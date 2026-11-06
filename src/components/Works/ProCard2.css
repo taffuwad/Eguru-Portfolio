@@ -15,22 +15,22 @@
   will-change: transform;
 }
 
-.card-restaurant2 {
+.card-baber {
   margin-top: clamp(6rem, 21vw, 21rem);
-  background-image: url("https://images.unsplash.com/photo-1792422167199-5a4dcd187101?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  background-image: url("../../assets/works-ui/work2-barber.jpg");
 }
 
-.card-shop2 {
+.card-badminton {
   margin-top: clamp(4rem, 14vw, 14rem);
-  background-image: url("https://plus.unsplash.com/premium_photo-1672759361613-c3e654f4d7c5?q=80&w=748&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  background-image: url("../../assets/works-ui/work6-badminton.jpg");
 }
 
-.card-real-estate2 {
+.card-gym {
   margin-top: clamp(2rem, 7vw, 7rem);
-  background-image: url("https://images.unsplash.com/photo-1743890285637-7319392dad92?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  background-image: url("../../assets/works-ui/work8-gym.jpg");
 }
 
-.card-restaurant-concept2 {
+.card-cleaning {
   margin-top: 0 ;
-  background-image: url("https://plus.unsplash.com/premium_photo-1792090512044-4e9fee5d2782?q=80&w=746&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+  background-image: url("../../assets/works-ui/work4-cleanining.jpg");
 }

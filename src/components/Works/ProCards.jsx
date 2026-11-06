@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
 const PROJECTS = [
-  { name: "Restaurant", className: "card-restaurant", speed: "0.2" },
-  { name: "Shop", className: "card-shop", speed: "0.3" },
-  { name: "Real estate", className: "card-real-estate", speed: "0.4" },
-  { name: "Restaurant concept", className: "card-restaurant-concept", speed: "0.5" },
+  { name: "Restaurant", className: "card-restaurant", speed: "0.2" , link: "https://qissa-restauent.netlify.app/"},
+  { name: "Shop", className: "card-shop", speed: "0.3" , link: "https://maisonclo.netlify.app/"},
+  { name: "Real estate", className: "card-real-estate", speed: "0.4" , link: "https://formaestate.vercel.app/"},
+  { name: "Restaurant concept", className: "card-apartment", speed: "0.5" , link: "https://zolt-apartment.vercel.app/"},
 ];
 
 const ProCards = () => {
@@ -24,11 +24,13 @@ const ProCards = () => {
 
   return (
     <div className="works-gallery cursor-pointer z-10 ">
-      {PROJECTS.map(({ name, className, speed }) => (
-        <article
+      {PROJECTS.map(({ name, className, speed, link }) => (
+        <a
           key={className}
           className={`pro-card ${className}`}
           aria-label={name}
+          href={link}
+          target="_blank"
           {...(enableParallax
             ? { "data-scroll": "", "data-scroll-speed": speed }
             : {})}

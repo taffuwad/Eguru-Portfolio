@@ -4,6 +4,7 @@ import ProCard2 from "./ProCard2";
 import ProCards from "./ProCards";
 import "./Works.css";
 
+
 const Works = () => {
 
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ const Works = () => {
           data-scroll
           data-scroll-speed="0.3"
         />
+        
       </div>
     </section>
   );
