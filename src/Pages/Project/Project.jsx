@@ -21,6 +21,22 @@ import './Project.css'
 
 const Projects = () => {
 
+
+  const links = [{
+    link1: "https://formaestate.vercel.app/",
+    link2: "https://zolt-apartment.vercel.app/"
+  },{
+    link1: "https://crispstyle.vercel.app/",
+    link2: "https://southoscerog.vercel.app/"
+  },{
+    link1: "https://x-cleaner-phi.vercel.app/",
+    link2: "https://maisonclo.netlify.app/"
+  },{
+    link1: "https://tenishub-inky.vercel.app/",
+    link2: "https://qissa-restauent.netlify.app/"
+  }
+]
+
   const projects = [{
     image1: realEs,
     image2: apart
