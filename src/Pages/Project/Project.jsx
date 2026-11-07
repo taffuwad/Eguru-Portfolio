@@ -109,8 +109,15 @@ const Projects = () => {
         </div>
         <div className='-lg:mt-20 lol'>
           {projects.map(function (elem, idx) {
+            const projectLinks = links[idx] || links[2]
+
             return <div key={idx} className='hero w-full lg:h-[850px] mb-4 flex lg:flex-row flex-col lg:gap-4 gap-2'>
-              <ProjectCard image1={elem.image1} image2={elem.image2} />
+              <ProjectCard
+                image1={elem.image1}
+                image2={elem.image2}
+                link1={projectLinks.link1}
+                link2={projectLinks.link2}
+              />
             </div>
           })}
         </div>
