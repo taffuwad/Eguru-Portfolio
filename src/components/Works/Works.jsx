@@ -17,11 +17,11 @@ const Works = () => {
       <ProCards />
       <ProCard2 />
       <div onClick={() => navigate("/projects")} className="see-more-con ">
-        <PlantButton
+        {/* <PlantButton
           className="see-more-button"
           data-scroll
           data-scroll-speed="0.3"
-        />
+        /> */}
         
       </div>
     </section>

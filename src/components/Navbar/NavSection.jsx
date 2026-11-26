@@ -65,6 +65,32 @@ function NavSection({ lenis = null }) {
   /* Lenis when available, native smooth scroll otherwise */
   const handleNavigate = useCallback(
     (event, id) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.currentTarget.target === "_blank" ||
+        event.currentTarget.hasAttribute("download")
+      ) {
+        return;
+      }
+
+      if (id === "about") {
+        event.preventDefault();
+        setActiveId(id);
+        navigate("/aboutpage");
+        return;
+      }
+
+      if (id === "works") {
+        event.preventDefault();
+        navigate("/projects");
+        return;
+      }
+
       const target = document.getElementById(id);
       if (!target) {
         if (location.pathname !== "/") {
@@ -87,21 +113,33 @@ function NavSection({ lenis = null }) {
         });
       }
 
-      window.history.replaceState(null, "", `#${id}`);
+      navigate(`${location.pathname}${location.search}#${id}`, {
+        replace: true,
+        preventScrollReset: true,
+      });
     },
-    [lenis, location.pathname, navigate]
+    [lenis, location.pathname, location.search, navigate]
   );
 
   return (
     <nav className="nav-section" aria-label="Main navigation">
       <div className="nav-list">
         {LINKS.map(({ id, label }) => {
-          const isActive = location.pathname === "/" && activeId === id;
+          const isActive =
+            (location.pathname === "/" && activeId === id) ||
+            (location.pathname === "/aboutpage" && id === "about") ||
+            (location.pathname === "/projects" && id === "works");
 
           return (
             <a
               key={id}
-              href={`#${id}`}
+              href={
+                id === "about"
+                  ? "/aboutpage"
+                  : id === "works"
+                    ? "/projects"
+                    : `#${id}`
+              }
               onClick={(event) => handleNavigate(event, id)}
               aria-current={isActive ? "page" : undefined}
               className={`nav-link ${isActive ? "is-active" : ""}`}

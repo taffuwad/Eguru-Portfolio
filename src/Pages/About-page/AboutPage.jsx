@@ -7,6 +7,7 @@ import Lenis from 'lenis';
 import './AboutPage.css';
 import Navbar from '../../components/Navbar/Navbar';
 import End from '../../components/End/End';
+import { usePageTransition } from '../../components/Transitions/PageTransitionContext';
 import HERO_PHOTO from '../../assets/hero-images/about.jpg'
 import InteractiveTalk from './Talk';
 
@@ -25,6 +26,7 @@ const SKILLS = [
 
 export function AboutPage() {
   const parallaxRef = useRef(null);
+  const { registerScrollController } = usePageTransition();
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -60,15 +62,20 @@ export function AboutPage() {
     const lenis = new Lenis({ autoRaf: true });
     lenis.scrollTo(0, { immediate: true });
     lenis.on('scroll', ScrollTrigger.update);
+    const unregisterScrollController = registerScrollController({
+      stop: () => lenis.stop(),
+      start: () => lenis.start(),
+    });
 
     return () => {
+      unregisterScrollController();
       if (tl) {
         tl.scrollTrigger?.kill();
         tl.kill();
       }
       lenis.destroy();
     };
-  }, []);
+  }, [registerScrollController]);
 
   return (
     <>

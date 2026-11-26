@@ -49,7 +49,7 @@ const About = () => {
                 </p>
                 <div className="btn-con p-0 flex flex-wrap justify-center items-center gap-1">
                     <DownloadToggle />
-                    <Explore />
+                    {/* <Explore /> */}
                 </div>
             </div>
             <div className="b-right a-box relative" aria-hidden="true" {...scrollAttributes('0.2')}>

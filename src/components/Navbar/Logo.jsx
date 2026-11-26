@@ -30,7 +30,10 @@ const Logo = ({ scrollInstanceRef }) => {
       });
     }
 
-    window.history.replaceState(null, "", "#home");
+    navigate(`${location.pathname}${location.search}#home`, {
+      replace: true,
+      preventScrollReset: true,
+    });
   };
 
   return (

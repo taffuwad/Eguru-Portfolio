@@ -17,6 +17,31 @@ const FullscreenNav = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
 
   const handleNavigate = (event, id) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.currentTarget.target === "_blank" ||
+      event.currentTarget.hasAttribute("download")
+    ) {
+      return;
+    }
+
+    if (id === "about") {
+      event.preventDefault();
+      navigate("/aboutpage");
+      return;
+    }
+
+    if (id === "works") {
+      event.preventDefault();
+      navigate("/projects");
+      return;
+    }
+
     if (document.getElementById(id)) return;
 
     if (location.pathname !== "/") {
@@ -135,9 +160,26 @@ const FullscreenNav = ({ isOpen, onClose }) => {
           {LINKS.map(({ id, label }) => (
             <a
               className="fullscreen-nav-link"
-              href={`#${id}`}
+              href={
+                id === "about"
+                  ? "/aboutpage"
+                  : id === "works"
+                    ? "/projects"
+                    : `#${id}`
+              }
               key={id}
               onClick={(event) => {
+                if (
+                  event.button !== 0 ||
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey ||
+                  event.currentTarget.target === "_blank" ||
+                  event.currentTarget.hasAttribute("download")
+                ) {
+                  return;
+                }
                 onClose();
                 handleNavigate(event, id);
               }}

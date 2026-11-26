@@ -17,6 +17,7 @@ import Projects from './Pages/Project/Project';
 import { AboutPage } from './Pages/About-page/AboutPage';
 import SilkyRibbon from './components/Cursor/SilkyRibbon';
 import TextCursor from './components/Cursor/TextCursor';
+import { PageTransitionProvider } from './components/Transitions/PageTransitionProvider';
 
 
 
@@ -27,7 +28,9 @@ gsap.registerPlugin(useGSAP, SplitText);
 const App = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const containerRef = useRef(null);
+  const animationScopeRef = useRef(null);
   const scrollInstanceRef = useRef(null);
+  const transitionActiveRef = useRef(false);
   const location = useLocation();
 
   useLayoutEffect(() => {
@@ -46,6 +49,7 @@ const App = () => {
         smoothWheel: true,
       },
     });
+    if (transitionActiveRef.current) scrollInstanceRef.current.stop();
 
     return () => {
       scrollInstanceRef.current?.destroy();
@@ -160,32 +164,37 @@ const App = () => {
         split.revert();
       };
     },
-    { scope: containerRef, dependencies: [isLoaded, location.pathname] }
+    { scope: animationScopeRef, dependencies: [isLoaded, location.pathname] }
   );
 
   return (
-    <>
-      <SilkyRibbon />
-      <TextCursor />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <div ref={containerRef} className='relative bg-[#fff]' data-scroll-container>
-              <Preloader onLoaded={() => setIsLoaded(true)} />
-              <Navbar scrollInstanceRef={scrollInstanceRef} />
-              <Home />
-              <About />
-              <Works />
-              <Contact />
-              <End />
-            </div>
-          }
-        />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/aboutpage" element={<AboutPage />} />
-      </Routes>
-    </>
+    <PageTransitionProvider
+      scrollInstanceRef={scrollInstanceRef}
+      transitionActiveRef={transitionActiveRef}
+    >
+      <div ref={animationScopeRef}>
+        <SilkyRibbon />
+        <TextCursor />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <div ref={containerRef} className='relative bg-[#fff]' data-scroll-container>
+                <Preloader onLoaded={() => setIsLoaded(true)} />
+                <Navbar scrollInstanceRef={scrollInstanceRef} />
+                <Home />
+                <About />
+                <Works />
+                <Contact />
+                <End />
+              </div>
+            }
+          />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/aboutpage" element={<AboutPage />} />
+        </Routes>
+      </div>
+    </PageTransitionProvider>
   );
 };
 
