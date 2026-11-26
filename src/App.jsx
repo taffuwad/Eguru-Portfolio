@@ -130,12 +130,12 @@ const App = () => {
       tl.fromTo(
         ".home",
         {
-          clipPath:'polygon(100% 100%, 100% 100%, 0% 100%, 0% 100%)',
+          clipPath:'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)',
         },
         {
-          clipPath:'polygon(100% 0%, 100% 100%, 0% 100%, 0% 0%)',
-          delay:-0.05,
-          duration:1.15,
+          clipPath:'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+          // delay:-0.05,
+          duration:1,
           ease: "expo.inOut",
         },
         
