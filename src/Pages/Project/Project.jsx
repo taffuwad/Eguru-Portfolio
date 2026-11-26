@@ -49,10 +49,7 @@ const Projects = () => {
   }, {
     image1: badminton,
     image2: restu
-  }, {
-    image1: houseCl,
-    image2: shopImg
-  }
+  },
 ]
 
 
@@ -121,7 +118,7 @@ const Projects = () => {
             </div>
           })}
         </div>
-        <div className="pro-vid h-[50svh]  w-full overflow-hidden sm:h-[60svh] lg:h-[80vh]">
+        {/* <div className="pro-vid h-[50svh]  w-full overflow-hidden sm:h-[60svh] lg:h-[80vh]">
           <video
             className='h-full w-full object-cover'
             src={vid1}
@@ -131,7 +128,7 @@ const Projects = () => {
             playsInline
             preload="metadata"
           />
-        </div>
+        </div> */}
       </main>
       <End />
     </>

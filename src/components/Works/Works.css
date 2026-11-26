@@ -122,5 +122,21 @@
   }
 
 
+.card-restaurant {
+  background-image: url("../../assets/display-ui-images/resturent.jpg");
+}
+
+.card-shop {
+  background-image: url("../../assets/display-ui-images/shop.jpg");
+}
+
+.card-real-estate {
+  background-image: url("../../assets/display-ui-images/real-estate.jpg");
+}
+
+.card-apartment {
+  background-image: url("../../assets/display-ui-images/apartment.jpg");
+}
+
 }
 
