@@ -15,6 +15,7 @@ import End from './components/End/End';
 
 import Projects from './Pages/Project/Project';
 import { AboutPage } from './Pages/About-page/AboutPage';
+import PageflipExperience from './components/Pageflip/PageflipExperience';
 import SilkyRibbon from './components/Cursor/SilkyRibbon';
 import TextCursor from './components/Cursor/TextCursor';
 import { PageTransitionProvider } from './components/Transitions/PageTransitionProvider';
@@ -203,6 +204,7 @@ const App = () => {
                 <Home />
                 <About />
                 <Works />
+                <PageflipExperience />
                 <Contact />
                 <End />
               </div>
