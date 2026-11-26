@@ -12,6 +12,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { clipWipeConfig } from "./clipWipeConfig";
 import { buildClipPath } from "./clipWipeUtils";
+import { animateClipWipe } from "./animateClipWipe";
 import { PageTransitionContext } from "./PageTransitionContext";
 
 export function PageTransitionProvider({
@@ -29,7 +30,7 @@ export function PageTransitionProvider({
   const transitionRef = useRef({
     phase: "idle",
     fromPath: null,
-    timeline: null,
+    animation: null,
   });
   const scrollControllersRef = useRef(new Set());
   const previousOverflowRef = useRef(null);
@@ -57,54 +58,16 @@ export function PageTransitionProvider({
 
   const animateClip = useCallback(
     (phase, duration) =>
-      new Promise((resolve, reject) => {
-        const overlay = overlayRef.current;
-        if (!overlay) {
-          resolve();
-          return;
-        }
-
-        const progress = { value: 0 };
-        let resizeHandler;
-        const removeResizeHandler = () => {
-          if (resizeHandler) {
-            window.removeEventListener("resize", resizeHandler);
-            resizeHandler = null;
-          }
-        };
-        const updateClip = () => {
-          overlay.style.clipPath = buildClipPath(
-            progress.value,
-            clipWipeConfig,
-            phase
-          );
-        };
-
-        try {
-          const tween = contextSafe(() => {
-            resizeHandler = updateClip;
-            window.addEventListener("resize", resizeHandler);
-            return gsap.to(progress, {
-              value: 1,
-              duration,
-              ease: clipWipeConfig.ease,
-              onUpdate: updateClip,
-              onComplete: () => {
-                removeResizeHandler();
-                resolve();
-              },
-              onInterrupt: () => {
-                removeResizeHandler();
-                resolve();
-              },
-            });
-          })();
-          transitionRef.current.timeline = tween;
-        } catch (error) {
-          removeResizeHandler();
-          reject(error);
-        }
-      }),
+      {
+        const animation = animateClipWipe(
+          overlayRef.current,
+          phase,
+          duration,
+          contextSafe
+        );
+        transitionRef.current.animation = animation;
+        return animation.finished;
+      },
     [contextSafe]
   );
 
@@ -112,8 +75,8 @@ export function PageTransitionProvider({
     const transition = transitionRef.current;
     transition.phase = "idle";
     transition.fromPath = null;
-    transition.timeline?.kill();
-    transition.timeline = null;
+    transition.animation?.cancel();
+    transition.animation = null;
 
     const overlay = overlayRef.current;
     if (overlay) {
@@ -216,8 +179,8 @@ export function PageTransitionProvider({
       const transition = transitionRef.current;
       const wasActive = transition.phase !== "idle";
       transition.phase = "idle";
-      transition.timeline?.kill();
-      transition.timeline = null;
+      transition.animation?.cancel();
+      transition.animation = null;
       if (transitionActiveRef) transitionActiveRef.current = false;
       if (previousOverflowRef.current !== null) {
         document.documentElement.style.overflow = previousOverflowRef.current;
