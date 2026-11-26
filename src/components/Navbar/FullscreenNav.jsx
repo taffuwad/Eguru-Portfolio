@@ -101,7 +101,12 @@ const FullscreenNav = ({ isOpen, onClose }) => {
         clipPath: buildClipPath(0, clipWipeConfig, "cover"),
         pointerEvents: "auto",
       });
-      gsap.set(links, { autoAlpha: reduceMotion ? 1 : 0, yPercent: 15 });
+      gsap.set(links, {
+        opacity: reduceMotion ? 1 : 0,
+        visibility: "visible",
+        yPercent: 15,
+      });
+      links[0]?.focus();
 
       if (reduceMotion) {
         nav.style.clipPath = buildClipPath(1, clipWipeConfig, "cover");
@@ -120,7 +125,7 @@ const FullscreenNav = ({ isOpen, onClose }) => {
             nav.style.willChange = "";
             contextSafe(() =>
               gsap.to(links, {
-                autoAlpha: 1,
+                opacity: 1,
                 yPercent: 0,
                 duration: 0.4,
                 stagger: 0.06,
@@ -139,7 +144,7 @@ const FullscreenNav = ({ isOpen, onClose }) => {
       } else {
         contextSafe(() =>
           gsap.to(links, {
-            autoAlpha: 0,
+            opacity: 0,
             yPercent: -10,
             duration: 0.18,
             stagger: 0.02,
@@ -180,7 +185,10 @@ const FullscreenNav = ({ isOpen, onClose }) => {
     if (!isOpen) return undefined;
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);

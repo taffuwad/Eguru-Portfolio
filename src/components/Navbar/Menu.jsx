@@ -1,9 +1,10 @@
 import "./Nav.css";
 
-const Menu = ({ isOpen, onToggle }) => {
+const Menu = ({ isOpen, onToggle, toggleRef }) => {
   return (
     <div className="menu">
       <button
+        ref={toggleRef}
         className={`menu-toggle${isOpen ? " is-open" : ""}`}
         type="button"
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}

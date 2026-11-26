@@ -32,10 +32,28 @@ const App = () => {
   const scrollInstanceRef = useRef(null);
   const transitionActiveRef = useRef(false);
   const location = useLocation();
+  const previousPathRef = useRef(location.pathname);
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+
+    if (previousPathRef.current === location.pathname) return;
+    previousPathRef.current = location.pathname;
+
+    const hashTarget = location.hash
+      ? document.getElementById(location.hash.slice(1))
+      : null;
+    const target =
+      hashTarget ||
+      document.querySelector("[data-route-focus]") ||
+      document.querySelector("main h1, main h2") ||
+      document.querySelector("main") ||
+      document.getElementById("home");
+
+    if (!target) return;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  }, [location.hash, location.pathname]);
 
   useEffect(() => {
     if (location.pathname === "/aboutpage") {

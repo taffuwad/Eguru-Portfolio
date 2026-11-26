@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Logo from "./Logo";
 import "./Nav.css";
 import NavSection from "./NavSection";
@@ -7,6 +7,17 @@ import FullscreenNav from "./FullscreenNav";
 
 const Navbar = ({ scrollInstanceRef }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuToggleRef = useRef(null);
+
+  const closeMenu = useCallback(() => {
+    menuToggleRef.current?.focus();
+    setIsMenuOpen(false);
+  }, []);
+
+  const toggleMenu = useCallback(() => {
+    if (isMenuOpen) menuToggleRef.current?.focus();
+    setIsMenuOpen((open) => !open);
+  }, [isMenuOpen]);
 
   return (
     <>
@@ -14,13 +25,14 @@ const Navbar = ({ scrollInstanceRef }) => {
         <Logo scrollInstanceRef={scrollInstanceRef} />
         <NavSection />
         <Menu
+          toggleRef={menuToggleRef}
           isOpen={isMenuOpen}
-          onToggle={() => setIsMenuOpen((open) => !open)}
+          onToggle={toggleMenu}
         />
       </header>
       <FullscreenNav
         isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
+        onClose={closeMenu}
       />
     </>
   );
