@@ -197,7 +197,7 @@ const App = () => {
           <Route
             path="/"
             element={
-              <div ref={containerRef} className='relative bg-[#fff]' data-scroll-container>
+              <div ref={containerRef} className='relative bg-white' data-scroll-container>
                 <Preloader onLoaded={() => setIsLoaded(true)} />
                 <Navbar scrollInstanceRef={scrollInstanceRef} />
                 <Home />
