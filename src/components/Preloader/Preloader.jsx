@@ -2,7 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import "./Preloader.css";
-import heroBg from "../../assets/hero-images/hero-bg.png";
+import heroBg from "../../assets/hero-images/hero-bg.avif";
 import { clipWipeConfig } from "../Transitions/clipWipeConfig";
 import { buildClipPath } from "../Transitions/clipWipeUtils";
 import { animateClipWipe } from "../Transitions/animateClipWipe";

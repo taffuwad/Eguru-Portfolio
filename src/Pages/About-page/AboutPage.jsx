@@ -8,8 +8,12 @@ import './AboutPage.css';
 import Navbar from '../../components/Navbar/Navbar';
 import End from '../../components/End/End';
 import { usePageTransition } from '../../components/Transitions/PageTransitionContext';
-import HERO_PHOTO from '../../assets/hero-images/about.jpg'
+import HERO_PHOTO from '../../assets/hero-images/about.avif'
 import InteractiveTalk from './Talk';
+
+import bgImageMain from '../../assets/hero-images/blackmanTaf.avif'
+import bgMountainOverlay from '../../assets/hero-images/Mountain-overlay.avif'
+import bgMountainTop from '../../assets/hero-images/Mountain-top.avif'
 
 const SKILLS = [
   'React.js',
@@ -93,7 +97,7 @@ export function AboutPage() {
             className="parallax__layers absolute inset-y-[-30%] inset-x-0 will-change-transform"
           >
             <img
-              src="https://cdn.21st.dev/assets/mirror/a4/a43f4eae3459c461345ee676f12d6e1ddca65e8a5279a5af00d475b17ff83aea.webp"
+              src={bgMountainTop}
               loading="eager"
               width="800"
               data-parallax-layer="1"
@@ -101,7 +105,7 @@ export function AboutPage() {
               className="parallax__layer-img absolute inset-0 h-full w-full object-cover will-change-transform"
             />
             <img
-              src="https://cdn.21st.dev/assets/mirror/50/50ca6a0d36d2780bfcb469d6db7eaec0be7e0d2961ba69a63d2a1473b040338d.webp"
+              src={bgMountainOverlay}
               loading="eager"
               width="800"
               data-parallax-layer="2"
@@ -117,7 +121,7 @@ export function AboutPage() {
               </h2>
             </div>
             <img
-              src="https://cdn.21st.dev/assets/mirror/e1/e1c8137b5f971c3b3ec1a0f9e79b9c17018767005f844a10082b890472afecfb.webp"
+              src={bgImageMain}
               loading="eager"
               width="800"
               data-parallax-layer="4"
