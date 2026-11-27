@@ -13,7 +13,7 @@ import InteractiveTalk from './Talk';
 
 import bgImageMain from '../../assets/hero-images/blackmanTaf.avif'
 import bgMountainOverlay from '../../assets/hero-images/Mountain-overlay.avif'
-import bgMountainTop from '../../assets/hero-images/Mountain-top.avif'
+import bgMountainTop from '../../assets/hero-images/mountain-top.avif'
 
 const SKILLS = [
   'React.js',
