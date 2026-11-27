@@ -568,7 +568,7 @@ textarea::placeholder {
 @media (max-width: 768px) {
   .contact {
     height: auto;
-    min-height: 80vh;
+    min-height: 50vh;
     padding: 1vw 5vw 6vw;
     gap: 2.5rem;
   }
