@@ -100,7 +100,7 @@ const Projects = () => {
   return (
     <>
       <Navbar />
-      <main className='lg:p-4 p-2'>
+      <main className='lg:p-4 p-2 bg-blue-100'>
         <div className='pt-[45vh]'>
           <h2 className='font-main lg:text-[9.5vw] text-7xl uppercase'>Projets</h2>
         </div>

@@ -54,17 +54,11 @@ function PageflipExperience() {
       className="pageflip-experience"
       aria-labelledby="pageflip-title"
     >
-      <header className="pageflip-intro">
-        <p className="pageflip-eyebrow">
-          <span aria-hidden="true" />
-          Selected work · 2026
-        </p>
-        <h2 id="pageflip-title">A portfolio, turned.</h2>
-        <p className="pageflip-description">
-          Eight projects, one page at a time. Click a page or use the controls
-          to explore.
-        </p>
+      <header className="works-header">
+        <h1 className="works-title">Works</h1>
+        
       </header>
+      
 
       <div className="pageflip-stage-wrap">
         <ThreeDImagePageflip
@@ -100,11 +94,11 @@ function PageflipExperience() {
         </div>
       </div>
 
-      <p className="pageflip-footnote">
+      {/* <p className="pageflip-footnote">
         <span aria-hidden="true">←</span>
         Turn the page to see what’s next
         <span aria-hidden="true">→</span>
-      </p>
+      </p> */}
     </section>
   );
 }

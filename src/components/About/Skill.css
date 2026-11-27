@@ -177,7 +177,8 @@
 /* ---------- responsive ---------- */
 @media (max-width: 768px) {
   .skill-section {
-    min-height: 100svh;
+    height: auto;
+    min-height: 45svh;
   }
 
   .skill-header {
@@ -185,12 +186,20 @@
   }
 
   .skill-playground {
+    flex: 0 1 40svh;
+    min-height: 220px;
     margin: 0.5rem 1rem 1rem;
   }
 
   .chip {
-    padding: 0.5rem 0.85rem;
-    font-size: 0.78rem;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .chip__dot {
+    width: 6px;
+    height: 6px;
   }
 
   .skill-hint__desktop { display: none; }

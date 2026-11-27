@@ -13,7 +13,7 @@
 
 .logo {
   flex: 0 1 auto;
-  mix-blend-mode: exclusion;
+  /* mix-blend-mode: exclusion; */
   cursor: pointer;
 }
 
@@ -21,12 +21,12 @@
   display: block;
   width: clamp(3rem, 14vw, 12rem);
   height: auto;
-  mix-blend-mode: exclusion;
+  /* mix-blend-mode: exclusion; */
 }
 
-.svg-path-text {
+/* .svg-path-text {
   mix-blend-mode: difference;
-}
+} */
 
 .nav-section {
   flex: 0 1 auto;
@@ -45,7 +45,7 @@
   position: relative;
   height: 1em;
   overflow: hidden;
-  color: var(--color-dark);
+  color: #fff;
   font-size: clamp(0.65rem, 2vw, 1.7rem);
   font-weight: 400;
   line-height: 1;
@@ -59,7 +59,7 @@
 }
 
 .nav-block:last-child {
-  color: var(--color-dark);
+  color: #fff;
 }
 
 .letter {

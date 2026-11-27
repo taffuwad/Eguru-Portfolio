@@ -144,7 +144,7 @@ const VenomMoreBtn = ({
     : VARIANT_MAP[variant] ?? VARIANT_MAP.default;
 
   const buttonClasses = [
-    "relative inline-flex items-center justify-center overflow-hidden select-none whitespace-nowrap",
+    "relative inline-flex items-center justify-center overflow-hidden cursor-pointer select-none whitespace-nowrap",
     "font-medium tracking-tight backdrop-blur-xl outline-none",
     sizing.btn,
     fullWidth ? "w-full" : "",
@@ -189,7 +189,7 @@ const VenomMoreBtn = ({
         className={[
           "pointer-events-none absolute -inset-1", sizing.aura,
           "bg-gradient-to-r", glow.aura,
-          "opacity-50 blur-md transition-all duration-500 ease-out",
+          "opacity-50 blur-md transition-all duration-500 ease-out ",
           "group-hover:opacity-100 group-hover:blur-lg group-hover:-inset-1.5",
           "group-focus-visible:opacity-100 group-focus-visible:blur-lg",
           disabled ? "group-hover:opacity-30" : "",

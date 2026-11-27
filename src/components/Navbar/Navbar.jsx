@@ -21,7 +21,7 @@ const Navbar = ({ scrollInstanceRef }) => {
 
   return (
     <>
-      <header className="navbar">
+      <header className="navbar text-white mix-blend-difference z-50">
         <Logo scrollInstanceRef={scrollInstanceRef} />
         <NavSection />
         <Menu
