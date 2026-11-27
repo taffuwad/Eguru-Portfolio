@@ -1,11 +1,11 @@
-import realEstate from "../assets/display-ui-images/01-forma-estate-aesthetic-3x4.jpg";
-import apartment from "../assets/display-ui-images/03-zolt-arena-aesthetic-3x4.jpg";
-import barber from "../assets/display-ui-images/04-crisp-barber-aesthetic-3x4.jpg";
-import gym from "../assets/display-ui-images/02-south-oscer-aesthetic-3x4.jpg";
-import houseCleaning from "../assets/display-ui-images/05-x-cleaner-aesthetic-3x4.jpg";
-import shop from "../assets/display-ui-images/06-maison-cleo-aesthetic-3x4.jpg";
-import badminton from "../assets/display-ui-images/07-baseline-tennis-aesthetic-3x4.jpg";
-import restaurant from "../assets/display-ui-images/08-qissa-restaurant-aesthetic-3x4.jpg";
+import realEstate from "../assets/display-ui-images/01-forma-estate-aesthetic-3x4.avif";
+import apartment from "../assets/display-ui-images/03-zolt-arena-aesthetic-3x4.avif";
+import barber from "../assets/display-ui-images/04-crisp-barber-aesthetic-3x4.avif";
+import gym from "../assets/display-ui-images/02-south-oscer-aesthetic-3x4.avif";
+import houseCleaning from "../assets/display-ui-images/05-x-cleaner-aesthetic-3x4.avif";
+import shop from "../assets/display-ui-images/06-maison-cleo-aesthetic-3x4.avif";
+import badminton from "../assets/display-ui-images/07-baseline-tennis-aesthetic-3x4.avif";
+import restaurant from "../assets/display-ui-images/08-qissa-restaurant-aesthetic-3x4.avif";
 
 export const pageflipPages = [
   {

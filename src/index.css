@@ -91,6 +91,6 @@ body::-webkit-scrollbar {
 }
 
 *::selection{
-  background: var(--color-accent-hover);
+  background: #617585;
   color: #fff;
 }

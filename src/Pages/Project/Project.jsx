@@ -7,14 +7,14 @@ import End from '../../components/End/End'
 import vid1 from '../../assets/videos/vid1.mp4'
 
 
-import realEs from '../../assets/display-ui-images/01-forma-estate-aesthetic-3x4.jpg'
-import apart from '../../assets/display-ui-images/03-zolt-arena-aesthetic-3x4.jpg'
-import barber from '../../assets/display-ui-images/04-crisp-barber-aesthetic-3x4.jpg'
-import gymImg from '../../assets/display-ui-images/02-south-oscer-aesthetic-3x4.jpg'
-import houseCl from '../../assets/display-ui-images/05-x-cleaner-aesthetic-3x4.jpg'
-import shopImg from '../../assets/display-ui-images/06-maison-cleo-aesthetic-3x4.jpg'
-import badminton from '../../assets/display-ui-images/07-baseline-tennis-aesthetic-3x4.jpg'
-import restu from '../../assets/display-ui-images/08-qissa-restaurant-aesthetic-3x4.jpg'
+import realEs from '../../assets/display-ui-images/01-forma-estate-aesthetic-3x4.avif'
+import apart from '../../assets/display-ui-images/03-zolt-arena-aesthetic-3x4.avif'
+import barber from '../../assets/display-ui-images/04-crisp-barber-aesthetic-3x4.avif'
+import gymImg from '../../assets/display-ui-images/02-south-oscer-aesthetic-3x4.avif'
+import houseCl from '../../assets/display-ui-images/05-x-cleaner-aesthetic-3x4.avif'
+import shopImg from '../../assets/display-ui-images/06-maison-cleo-aesthetic-3x4.avif'
+import badminton from '../../assets/display-ui-images/07-baseline-tennis-aesthetic-3x4.avif'
+import restu from '../../assets/display-ui-images/08-qissa-restaurant-aesthetic-3x4.avif'
 
 import './Project.css'
 
