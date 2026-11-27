@@ -7,14 +7,14 @@ import End from '../../components/End/End'
 import vid1 from '../../assets/videos/vid1.mp4'
 
 
-import realEs from '../../assets/display-ui-images/real-estate.jpg'
-import apart from '../../assets/display-ui-images/apartment.jpg'
-import barber from '../../assets/display-ui-images/barber.jpg'
-import gymImg from '../../assets/display-ui-images/gym.jpg'
-import houseCl from '../../assets/display-ui-images/houseCleaning.jpg'
-import shopImg from '../../assets/display-ui-images/shop.jpg'
-import badminton from '../../assets/display-ui-images/badminton.jpg'
-import restu from '../../assets/display-ui-images/resturent.jpg'
+import realEs from '../../assets/display-ui-images/01-forma-estate-aesthetic-3x4.jpg'
+import apart from '../../assets/display-ui-images/03-zolt-arena-aesthetic-3x4.jpg'
+import barber from '../../assets/display-ui-images/04-crisp-barber-aesthetic-3x4.jpg'
+import gymImg from '../../assets/display-ui-images/02-south-oscer-aesthetic-3x4.jpg'
+import houseCl from '../../assets/display-ui-images/05-x-cleaner-aesthetic-3x4.jpg'
+import shopImg from '../../assets/display-ui-images/06-maison-cleo-aesthetic-3x4.jpg'
+import badminton from '../../assets/display-ui-images/07-baseline-tennis-aesthetic-3x4.jpg'
+import restu from '../../assets/display-ui-images/08-qissa-restaurant-aesthetic-3x4.jpg'
 
 import './Project.css'
 
@@ -100,7 +100,7 @@ const Projects = () => {
   return (
     <>
       <Navbar />
-      <main className='lg:p-4 p-2 bg-blue-100'>
+      <main className='relative lg:p-4 p-2 bg-blue-100'>
         <div className='pt-[45vh]'>
           <h2 className='font-main lg:text-[9.5vw] text-7xl uppercase'>Projets</h2>
         </div>
@@ -129,6 +129,10 @@ const Projects = () => {
             preload="metadata"
           />
         </div> */}
+        <div
+          aria-hidden='true'
+          className='pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-linear-to-b from-transparent to-white'
+        />
       </main>
       <End />
     </>

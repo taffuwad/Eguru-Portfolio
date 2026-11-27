@@ -123,19 +123,19 @@
 
 
 .card-restaurant {
-  background-image: url("../../assets/display-ui-images/resturent.jpg");
+  background-image: url("../../assets/display-ui-images/resturent.avif");
 }
 
 .card-shop {
-  background-image: url("../../assets/display-ui-images/shop.jpg");
+  background-image: url("../../assets/display-ui-images/shop.avif");
 }
 
 .card-real-estate {
-  background-image: url("../../assets/display-ui-images/real-estate.jpg");
+  background-image: url("../../assets/display-ui-images/real-estate.avif");
 }
 
 .card-apartment {
-  background-image: url("../../assets/display-ui-images/apartment.jpg");
+  background-image: url("../../assets/display-ui-images/apartment.avif");
 }
 
 }
