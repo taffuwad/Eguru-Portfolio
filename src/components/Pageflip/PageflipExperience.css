@@ -12,9 +12,7 @@
   padding-top: max(8rem, calc(3rem + 5vw));
   overflow: hidden;
   color: var(--color-dark);
-  background:
-    radial-gradient(ellipse at 50% 54%, rgb(50 114 167 / 9%), transparent 48%),
-    var(--color-bg);
+  background: #fff;
 }
 
 .pageflip-intro {
@@ -65,10 +63,18 @@
 
 .pageflip-stage-wrap {
   display: flex;
+  flex-direction: column;
   min-width: 0;
   min-height: 0;
   align-items: center;
   justify-content: center;
+}
+
+.pageflip-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.65rem;
 }
 
 .pageflip-widget {
@@ -201,6 +207,10 @@
   .pageflip-controls {
     gap: 0.3rem;
     margin-top: 0.6rem;
+  }
+
+  .pageflip-view-all {
+    margin-top: 0.5rem;
   }
 
   .pageflip-control {

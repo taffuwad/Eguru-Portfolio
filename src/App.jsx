@@ -203,7 +203,7 @@ const App = () => {
                 <Navbar scrollInstanceRef={scrollInstanceRef} />
                 <Home />
                 <About />
-                <Works />
+                {/* <Works /> */}
                 <PageflipExperience />
                 <Contact />
                 <End />

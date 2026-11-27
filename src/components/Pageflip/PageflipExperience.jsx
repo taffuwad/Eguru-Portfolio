@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import VenomMoreBtn from "../Works/VenomMoreBtn";
 import ThreeDImagePageflip from "../lightswind/3d-image-pageflip";
 import { pageflipPages } from "../../data/pageflipPages";
 import "./PageflipExperience.css";
@@ -6,7 +8,7 @@ import "./PageflipExperience.css";
 function getBookSize() {
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
-  const maxPageHeight = Math.max(128, Math.min(420, viewportHeight - 360));
+  const maxPageHeight = Math.max(128, Math.min(420, viewportHeight - 430));
   const pageWidth = Math.max(
     96,
     Math.min(
@@ -26,6 +28,7 @@ function getBookSize() {
 function PageflipExperience() {
   const [bookSize, setBookSize] = useState(getBookSize);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const updateSize = () => setBookSize(getBookSize());
@@ -84,6 +87,17 @@ function PageflipExperience() {
           showControls
           style={{ paddingBlock: 0 }}
         />
+        <div className="pageflip-view-all">
+          <VenomMoreBtn
+            onClick={() => navigate("/projects")}
+            variant="default"
+            size="md"
+            glowColor="cyan"
+            aria-label="View all projects"
+          >
+            View All
+          </VenomMoreBtn>
+        </div>
       </div>
 
       <p className="pageflip-footnote">
