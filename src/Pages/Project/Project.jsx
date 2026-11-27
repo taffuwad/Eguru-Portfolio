@@ -104,7 +104,7 @@ const Projects = () => {
         <div className='pt-[45vh]'>
           <h2 className='font-main lg:text-[9.5vw] text-7xl uppercase'>Projets</h2>
         </div>
-        <div className='-lg:mt-20 lol'>
+        <div className='-lg:mt-20 lol relative z-10'>
           {projects.map(function (elem, idx) {
             const projectLinks = links[idx] || links[2]
 
@@ -131,7 +131,7 @@ const Projects = () => {
         </div> */}
         <div
           aria-hidden='true'
-          className='pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-linear-to-b from-transparent to-white'
+          className='pointer-events-none absolute inset-x-0 bottom-0 z-0 h-40 bg-linear-to-b from-transparent to-white'
         />
       </main>
       <End />

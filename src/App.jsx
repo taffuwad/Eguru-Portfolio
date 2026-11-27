@@ -19,6 +19,7 @@ import PageflipExperience from './components/Pageflip/PageflipExperience';
 import SilkyRibbon from './components/Cursor/SilkyRibbon';
 import TextCursor from './components/Cursor/TextCursor';
 import { PageTransitionProvider } from './components/Transitions/PageTransitionProvider';
+import { usePageTransition } from './components/Transitions/PageTransitionContext';
 
 
 
@@ -26,13 +27,51 @@ import { PageTransitionProvider } from './components/Transitions/PageTransitionP
 
 gsap.registerPlugin(useGSAP, SplitText);
 
+const HomeScrollManager = ({ scrollInstanceRef }) => {
+  const location = useLocation();
+  const { isActive } = usePageTransition();
+
+  useEffect(() => {
+    if (location.pathname !== "/" || location.hash !== "#home" || isActive) {
+      return undefined;
+    }
+
+    let retryTimeout;
+    const scrollHome = (retry = false) => {
+      const target = document.getElementById("home");
+      if (!target) {
+        if (!retry) retryTimeout = window.setTimeout(() => scrollHome(true), 300);
+        return;
+      }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const scrollInstance = scrollInstanceRef.current;
+      if (typeof scrollInstance?.scrollTo === "function") {
+        scrollInstance.scrollTo(target, { immediate: true, offset: 0 });
+        scrollInstance.update?.();
+      }
+      target.scrollIntoView({ behavior: "instant", block: "start" });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    const frame = window.requestAnimationFrame(() => scrollHome());
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(retryTimeout);
+    };
+  }, [isActive, location.hash, location.pathname, scrollInstanceRef]);
+
+  return null;
+};
+
 const App = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const location = useLocation();
+  const [isLoaded, setIsLoaded] = useState(location.pathname !== "/");
+  const [showPreloader] = useState(location.pathname === "/");
   const containerRef = useRef(null);
   const animationScopeRef = useRef(null);
   const scrollInstanceRef = useRef(null);
   const transitionActiveRef = useRef(false);
-  const location = useLocation();
   const previousPathRef = useRef(location.pathname);
 
   useLayoutEffect(() => {
@@ -77,7 +116,13 @@ const App = () => {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (location.pathname !== "/" || !location.hash) return undefined;
+    if (
+      location.pathname !== "/" ||
+      !location.hash ||
+      location.hash === "#home"
+    ) {
+      return undefined;
+    }
 
     const frame = window.requestAnimationFrame(() => {
       const target = document.getElementById(location.hash.slice(1));
@@ -194,18 +239,21 @@ const App = () => {
       <div ref={animationScopeRef}>
         <SilkyRibbon />
         <TextCursor />
+        <HomeScrollManager scrollInstanceRef={scrollInstanceRef} />
+        {showPreloader && (
+          <Preloader onLoaded={() => setIsLoaded(true)} />
+        )}
         <Routes>
           <Route
             path="/"
             element={
               <div ref={containerRef} className='relative bg-white' data-scroll-container>
-                <Preloader onLoaded={() => setIsLoaded(true)} />
                 <Navbar scrollInstanceRef={scrollInstanceRef} />
                 <Home />
                 <About />
                 <PageflipExperience />
                 <Contact />
-                <End />
+                <End scrollInstanceRef={scrollInstanceRef} />
               </div>
             }
           />

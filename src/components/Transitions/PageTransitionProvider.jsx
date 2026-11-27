@@ -194,8 +194,8 @@ export function PageTransitionProvider({
   );
 
   const contextValue = useMemo(
-    () => ({ registerScrollController }),
-    [registerScrollController]
+    () => ({ registerScrollController, isActive }),
+    [isActive, registerScrollController]
   );
 
   return (

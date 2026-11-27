@@ -1,43 +1,11 @@
 import React from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { useHomeNavigation } from "./useHomeNavigation";
 
 const Logo = ({ scrollInstanceRef }) => {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const toHome = (event) => {
-    const target = document.getElementById("home");
-    if (!target) {
-      if (location.pathname !== "/") {
-        event.preventDefault();
-        navigate("/#home");
-      }
-      return;
-    }
-
-    event.preventDefault();
-
-    const scrollInstance = scrollInstanceRef?.current;
-    if (typeof scrollInstance?.scrollTo === "function") {
-      scrollInstance.scrollTo(target, { offset: 0, duration: 1.2 });
-    } else {
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      target.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start",
-      });
-    }
-
-    navigate(`${location.pathname}${location.search}#home`, {
-      replace: true,
-      preventScrollReset: true,
-    });
-  };
+  const toHome = useHomeNavigation(scrollInstanceRef);
 
   return (
-    <a className="logo" href="#home" onClick={toHome} aria-label="Go to home">
+    <a className="logo" href="/#home" onClick={toHome} aria-label="Go to home">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 682" role="img" aria-label="GURU logo">
         <title>GURU logo</title>
         <g fill="#fff" fillRule="evenodd">

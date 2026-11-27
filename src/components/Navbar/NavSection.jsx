@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import "./Nav.css";
+import { useHomeNavigation } from "./useHomeNavigation";
 
 const LINKS = [
   { id: "home", label: "Home" },
@@ -36,10 +37,11 @@ function StaggeredText({ text }) {
   );
 }
 
-function NavSection({ lenis = null }) {
+function NavSection({ lenis = null, scrollInstanceRef }) {
   const [activeId, setActiveId] = useState(LINKS[0].id);
   const location = useLocation();
   const navigate = useNavigate();
+  const handleHomeNavigation = useHomeNavigation(scrollInstanceRef);
 
   /* Track which section is in view (keeps aria-current in sync) */
   useEffect(() => {
@@ -65,6 +67,11 @@ function NavSection({ lenis = null }) {
   /* Lenis when available, native smooth scroll otherwise */
   const handleNavigate = useCallback(
     (event, id) => {
+      if (id === "home") {
+        handleHomeNavigation(event);
+        return;
+      }
+
       if (
         event.defaultPrevented ||
         event.button !== 0 ||
@@ -118,7 +125,7 @@ function NavSection({ lenis = null }) {
         preventScrollReset: true,
       });
     },
-    [lenis, location.pathname, location.search, navigate]
+    [handleHomeNavigation, lenis, location.pathname, location.search, navigate]
   );
 
   return (
@@ -138,7 +145,9 @@ function NavSection({ lenis = null }) {
                   ? "/aboutpage"
                   : id === "works"
                     ? "/projects"
-                    : `#${id}`
+                    : id === "home"
+                      ? "/#home"
+                      : `#${id}`
               }
               onClick={(event) => handleNavigate(event, id)}
               aria-current={isActive ? "page" : undefined}

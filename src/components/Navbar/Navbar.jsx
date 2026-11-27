@@ -23,7 +23,7 @@ const Navbar = ({ scrollInstanceRef }) => {
     <>
       <header className="navbar text-white mix-blend-difference z-50">
         <Logo scrollInstanceRef={scrollInstanceRef} />
-        <NavSection />
+        <NavSection scrollInstanceRef={scrollInstanceRef} />
         <Menu
           toggleRef={menuToggleRef}
           isOpen={isMenuOpen}
@@ -33,6 +33,7 @@ const Navbar = ({ scrollInstanceRef }) => {
       <FullscreenNav
         isOpen={isMenuOpen}
         onClose={closeMenu}
+        scrollInstanceRef={scrollInstanceRef}
       />
     </>
   );

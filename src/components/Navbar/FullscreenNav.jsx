@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { clipWipeConfig } from "../Transitions/clipWipeConfig";
 import { buildClipPath } from "../Transitions/clipWipeUtils";
 import { animateClipWipe } from "../Transitions/animateClipWipe";
+import { useHomeNavigation } from "./useHomeNavigation";
 import "./Nav.css";
 
 const LINKS = [
@@ -14,11 +15,12 @@ const LINKS = [
   { id: "contact", label: "Contact", number: "04" },
 ];
 
-const FullscreenNav = ({ isOpen, onClose }) => {
+const FullscreenNav = ({ isOpen, onClose, scrollInstanceRef }) => {
   const navRef = useRef(null);
   const animationIdRef = useRef(0);
   const location = useLocation();
   const navigate = useNavigate();
+  const handleHomeNavigation = useHomeNavigation(scrollInstanceRef);
 
   const handleNavigate = (event, id) => {
     if (
@@ -43,6 +45,11 @@ const FullscreenNav = ({ isOpen, onClose }) => {
     if (id === "works") {
       event.preventDefault();
       navigate("/projects");
+      return;
+    }
+
+    if (id === "home") {
+      handleHomeNavigation(event);
       return;
     }
 
@@ -214,7 +221,9 @@ const FullscreenNav = ({ isOpen, onClose }) => {
                   ? "/aboutpage"
                   : id === "works"
                     ? "/projects"
-                    : `#${id}`
+                    : id === "home"
+                      ? "/#home"
+                      : `#${id}`
               }
               key={id}
               onClick={(event) => {
