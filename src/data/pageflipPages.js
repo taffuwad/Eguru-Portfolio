@@ -45,7 +45,7 @@ export const pageflipPages = [
     id: "sport-restaurant",
     frontImage: badminton,
     backImage: restaurant,
-    frontTitle: "Tenis Hub",
+    frontTitle: "Tennis Hub",
     frontSubtitle: "Made for the next match",
     frontBadge: "07 / 08",
     backTitle: "Qissa Restaurant",

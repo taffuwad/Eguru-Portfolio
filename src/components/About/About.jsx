@@ -3,7 +3,6 @@ import './About.css'
 import DownloadToggle from './Cv'
 import CursorEyes from './Eyes'
 import Skill from './Skill'
-import Explore from './Explore'
 
 
 const About = () => {
@@ -31,19 +30,19 @@ const About = () => {
             <div className="t-right a-box flex flex-col gap-5" {...scrollAttributes('-0.2')}>
                 <h1 className="uppercase ">Web development isn’t just my work — <br className="desktop-break" />it’s my passion.</h1>
                 <p className='font-extralight'>
-                    I'M Frontend developer who blends thoughtful design, clean code, and creative
+                    I'm a full-stack developer who blends thoughtful design, clean code, and creative
                     motion to build engaging web experiences. I help businesses create websites that
-                    capture attention, deliver smoother user experiences, and turn visitors into potential
-                    customers, while using AI automation to simplify repetitive tasks and save valuable time.
+                    capture attention and turn visitors into customers — from motion-rich front ends to
+                    production e-commerce with orders, admin, inventory and CRM, plus AI automation that saves valuable time.
                 </p>
             </div>
             
         </div>
         <div className="about-bottom">
             <div className="b-left a-box flex flex-col items-start gap-4" {...scrollAttributes('-0.2')}>
-                <h1 className='font-para2'>I'M A frontend developer</h1>
+                <h1 className='font-para2'>I'M A full-stack developer</h1>
                 <p className='font-main'>
-                    I’m Fuwad Talukder, a frontend developer who loves turning imagination into interactive experiences.
+                    I’m Fuwad Talukder, a full-stack developer who loves turning imagination into interactive experiences.
                     I blend clean design, creative motion, and modern web technologies to build websites that don’t just look good —
                     they feel alive. For me, every project is an opportunity to experiment, explore, and create something people remember.
                 </p>

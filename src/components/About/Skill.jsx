@@ -23,30 +23,30 @@ const SKILLS = [
   { id: "lenis",      name: "Lenis",             category: "motion"   },
   { id: "matterjs",   name: "Matter.js",         category: "motion"   },
 
-    //ai tecnolagy
-  { id: "Prompt Enginnering",   name: "Prompt Enginnering",         category: "ai"   },
-  { id: "Context Enginnering",  name: "Context Enginnering",        category: "ai"   },
-  { id: "Ai Automation",        name: "Ai Automation",              category: "Automation"   },
-  { id: "Ai Agent",             name: "Ai Agent",                   category: "Automation"   },
+    // AI technology
+  { id: "Prompt Engineering",   name: "Prompt Engineering",         category: "ai"   },
+  { id: "Context Engineering",  name: "Context Engineering",        category: "ai"   },
+  { id: "AI Automation",        name: "AI Automation",              category: "Automation"   },
+  { id: "AI Agent",             name: "AI Agent",                   category: "Automation"   },
   { id: "Claude",               name: "Claude",                     category: "AI" },
   { id: "Claude Code",          name: "Claude Code",                category: "AI" },
-  { id: "CodeX",                name: "CodeX",                      category: "AI" },
-  { id: "Gemini",               name: "gemini",                     category: "AI" },
-  { id: "GitHub-Co-pilot",      name: "GitHub-Co-pilot",            category: "AI" },
+  { id: "Codex",                name: "Codex",                      category: "AI" },
+  { id: "Gemini",               name: "Gemini",                     category: "AI" },
+  { id: "GitHub Copilot",      name: "GitHub Copilot",            category: "AI" },
 
   { id: "Grok",                 name: "Grok",                       category: "AI" },
   { id: "DeepSeek",             name: "DeepSeek",                   category: "AI" },
   { id: "Kimi k3",              name: "Kimi k3",                    category: "AI" },
-  { id: "Flow AI",              name: "flow AI",                    category: "AI" },
-  { id: "Neno Banana",          name: "Neno Banana",                category: "AI" },
-  { id: "Chat GPT",             name: "Chat GPT",                   category: "AI" },
+  { id: "Flow AI",              name: "Flow AI",                    category: "AI" },
+  { id: "Nano Banana",          name: "Nano Banana",                category: "AI" },
+  { id: "ChatGPT",             name: "ChatGPT",                   category: "AI" },
 
   //Tools------------------
   { id: "VS Code",          name: "VS Code",             category: "Tool" },
-  { id: "Curser",           name: "Curser",              category: "Tool" },
-  { id: "Antigrevity",      name: "Antigrevity",         category: "Tool" },
-  { id: "Git",              name: "git",                 category: "Tool" },
-  { id: "Git-Hub",          name: "Git-Hub",             category: "Tool" },
+  { id: "Cursor",           name: "Cursor",              category: "Tool" },
+  { id: "Antigravity",      name: "Antigravity",         category: "Tool" },
+  { id: "Git",              name: "Git",                 category: "Tool" },
+  { id: "GitHub",          name: "GitHub",             category: "Tool" },
 
 ];
 
