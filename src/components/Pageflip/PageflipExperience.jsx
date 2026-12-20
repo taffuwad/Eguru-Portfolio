@@ -8,19 +8,36 @@ import "./PageflipExperience.css";
 function getBookSize() {
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
-  const maxPageHeight = Math.max(128, Math.min(420, viewportHeight - 430));
+
+  // Phone / small tablet: keep the original book size exactly.
+  if (viewportWidth <= 768) {
+    const maxPageHeight = Math.max(128, Math.min(420, viewportHeight - 430));
+    const pageWidth = Math.max(
+      96,
+      Math.min(
+        300,
+        Math.floor((viewportWidth - 48) / 2 - 20),
+        Math.floor(maxPageHeight / 1.34)
+      )
+    );
+    const pageHeight = Math.max(
+      128,
+      Math.min(420, Math.round(pageWidth * 1.34), maxPageHeight)
+    );
+    return { pageWidth, pageHeight };
+  }
+
+  // Bigger screens: scale the book up with the viewport.
+  const maxPageHeight = Math.max(420, Math.min(724, viewportHeight - 300));
   const pageWidth = Math.max(
-    96,
+    300,
     Math.min(
-      300,
-      Math.floor((viewportWidth - 48) / 2 - 20),
+      540,
+      Math.floor((viewportWidth - 96) / 2 - 20),
       Math.floor(maxPageHeight / 1.34)
     )
   );
-  const pageHeight = Math.max(
-    128,
-    Math.min(420, Math.round(pageWidth * 1.34), maxPageHeight)
-  );
+  const pageHeight = Math.min(724, Math.round(pageWidth * 1.34));
 
   return { pageWidth, pageHeight };
 }
