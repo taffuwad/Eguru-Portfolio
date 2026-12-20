@@ -30,7 +30,7 @@ const SKILLS = [
   { id: "Ai Agent",             name: "Ai Agent",                   category: "Automation"   },
   { id: "Claude",               name: "Claude",                     category: "AI", icon: "https://cdn.simpleicons.org/claude/white" },
   { id: "Claude Code",          name: "Claude Code",                category: "AI", icon: "https://cdn.simpleicons.org/anthropic/white" },
-  { id: "CodeX",                name: "CodeX",                      category: "AI" },
+  { id: "CodeX",                name: "CodeX",                      category: "AI", icon: "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg", invert: true },
   { id: "Gemini",               name: "gemini",                     category: "AI", icon: "https://cdn.simpleicons.org/googlegemini/white" },
   { id: "GitHub-Co-pilot",      name: "GitHub-Co-pilot",            category: "AI", icon: "https://cdn.simpleicons.org/githubcopilot/white" },
 
@@ -39,7 +39,7 @@ const SKILLS = [
   { id: "Kimi k3",              name: "Kimi k3",                    category: "AI", icon: "https://cdn.simpleicons.org/kimi/white" },
   { id: "Flow AI",              name: "flow AI",                    category: "AI", icon: "https://cdn.simpleicons.org/google/white" },
   { id: "Neno Banana",          name: "Neno Banana",                category: "AI" },
-  { id: "Chat GPT",             name: "Chat GPT",                   category: "AI" },
+  { id: "Chat GPT",             name: "Chat GPT",                   category: "AI", icon: "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg", invert: true },
 
   //Tools------------------
   { id: "VS Code",          name: "VS Code",             category: "Tool", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
@@ -49,6 +49,17 @@ const SKILLS = [
   { id: "Git-Hub",          name: "Git-Hub",             category: "Tool", icon: "https://cdn.simpleicons.org/github/white" },
 
 ];
+
+const FALLBACK_ICONS = {
+  "locomotive": "M12 3v18m0 0l-5-5m5 5l5-5M5 7l7-4 7 4",
+  "lenis": "M2 12c3-4 6-4 10 0s7 4 10 0M2 17c3-4 6-4 10 0s7 4 10 0M2 7c3-4 6-4 10 0s7 4 10 0",
+  "Prompt Enginnering": "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
+  "Context Enginnering": "M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5",
+  "Ai Automation": "M4 4h6v6H4zM14 14h6v6h-6zM10 7h7a3 3 0 0 1 3 3v4M14 17H7a3 3 0 0 1-3-3v-4",
+  "Ai Agent": "M12 8V4m0 0h4M5 12a7 7 0 0 1 14 0v3a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-3zM9 14h.01M15 14h.01",
+  "Neno Banana": "M4 5c1 8 7 13 15 13-2 2-5 3-8 2C6 18 3 12 4 5zM4 5c2-1 4-1 5 1",
+  "Antigrevity": "M12 22V8m0 0l-6 6m6-6l6 6M5 3h14",
+};
 
 const {
   Engine, World, Bodies, Body, Composite, Events,
@@ -122,8 +133,7 @@ function Skill() {
       const x = colGap * col + colGap / 2 + (Math.random() - 0.5) * 30;
       const y = 35 + row * (h + 16) + Math.random() * 20;
 
-      const body = Bodies.rectangle(x, y, w, h, {
-        chamfer: { radius: Math.min(w, h) / 2 },
+      const body = Bodies.circle(x, y, Math.min(w, h) / 2, {
         friction: 0.3,
         frictionAir: 0.018,
         restitution: 0.35,
@@ -372,15 +382,17 @@ function Skill() {
             className="chip"
             data-category={skill.category}
             data-skill-id={skill.id}
+            title={skill.name}
+            aria-label={skill.name}
+            role="img"
           >
             {skill.icon ? (
-              <img className="chip__icon" src={skill.icon} alt="" aria-hidden="true" loading="lazy" draggable="false" />
+              <img className={`chip__icon${skill.invert ? " chip__icon--invert" : ""}`} src={skill.icon} alt="" aria-hidden="true" loading="lazy" draggable="false" />
             ) : (
-              <svg className="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2zm7 11l.9 2.6L22.5 16.5l-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13zM5 15l.7 2 2 .7-2 .7L5 20.4l-.7-2-2-.7 2-.7L5 15z" />
+              <svg className="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={FALLBACK_ICONS[skill.id] || "M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"} />
               </svg>
             )}
-            <span className="chip__label">{skill.name}</span>
           </div>
         ))}
 
