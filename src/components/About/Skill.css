@@ -115,14 +115,30 @@
   pointer-events: none;
 }
 
-@media (max-width: 640px) {
+.chip__icon--round {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
   .chip {
-    width: 62px;
-    height: 62px;
+    width: 72px;
+    height: 72px;
   }
   .chip__icon {
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chip {
+    width: 48px;
+    height: 48px;
+  }
+  .chip__icon {
+    width: 24px;
+    height: 24px;
   }
 }
 

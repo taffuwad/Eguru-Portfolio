@@ -19,7 +19,7 @@ const SKILLS = [
   { id: "mongodb",    name: "MongoDB",           category: "backend", icon: "https://cdn.simpleicons.org/mongodb"  },
   // Animation & interaction
   { id: "gsap",       name: "GSAP",              category: "motion", icon: "https://cdn.simpleicons.org/greensock"   },
-  { id: "locomotive", name: "Locomotive Scroll", category: "motion"   },
+  { id: "locomotive", name: "Locomotive Scroll", category: "motion", icon: "https://github.com/locomotivemtl.png", round: true   },
   { id: "lenis",      name: "Lenis",             category: "motion"   },
   { id: "matterjs",   name: "Matter.js",         category: "motion", icon: "https://cdn.simpleicons.org/matterdotjs"   },
 
@@ -387,7 +387,7 @@ function Skill() {
             role="img"
           >
             {skill.icon ? (
-              <img className="chip__icon" src={skill.icon} alt="" aria-hidden="true" loading="lazy" draggable="false" />
+              <img className={`chip__icon${skill.round ? " chip__icon--round" : ""}`} src={skill.icon} alt="" aria-hidden="true" loading="lazy" draggable="false" />
             ) : (
               <svg className="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={FALLBACK_ICONS[skill.id] || "M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"} />
