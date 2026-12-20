@@ -5,11 +5,9 @@ import ProjectCard from './ProjectCard'
 import Navbar from '../../components/Navbar/Navbar'
 import End from '../../components/End/End'
 
-import './Project.css'
+import munsiBazar from '../../assets/display-ui-images/09-munsi-bazar.webp'
 
-// Generated from the live Munsi Bazar website's hero image, so the
-// portfolio card always shows the store's current hero.
-const munsiBazar = 'https://munsibazar.shop/images/hero-fashion.webp'
+import './Project.css'
 
 const Projects = () => {
   gsap.registerPlugin(ScrollTrigger)
@@ -62,7 +60,7 @@ const Projects = () => {
           <h2 className='font-main lg:text-[9.5vw] text-7xl uppercase'>Projects</h2>
         </div>
         <div className='lol relative z-10'>
-          <div className='hero w-full aspect-[4/3] lg:aspect-auto lg:h-[850px] mb-4'>
+          <div className='hero w-full aspect-[16/9] mb-4'>
             <ProjectCard
               image={munsiBazar}
               link='https://munsibazar.shop/'
