@@ -59,7 +59,7 @@ const Projects = () => {
         <div className='pt-[45vh]'>
           <h2 className='font-main lg:text-[9.5vw] text-7xl uppercase'>Projects</h2>
         </div>
-        <div className='lol relative z-10'>
+        <div className='lol relative z-10 grid grid-cols-2 gap-3 sm:block'>
           <div className='hero w-full mb-4'>
             <ProjectCard
               image={munsiBazar}

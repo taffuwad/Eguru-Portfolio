@@ -57,7 +57,7 @@ const ProjectCard = ({ image, link, title }) => {
             aria-label={`Visit ${title} website`}
             onMouseMove={handleMouseMove}
             onMouseEnter={handleMouseEnter}
-            className='mainCard group relative z-20 block w-full overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.18)] transition-all duration-500 sm:rounded-none sm:bg-transparent sm:shadow-none sm:hover:rounded-[70px] lg:cursor-none'
+            className='mainCard group relative z-20 block w-full overflow-hidden rounded-[20px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.18)] transition-all duration-500 sm:rounded-none sm:bg-transparent sm:shadow-none sm:hover:rounded-[70px] lg:cursor-none'
         >
             <div className='relative aspect-[3/4] w-full overflow-hidden sm:aspect-[16/9]'>
                 <img
@@ -77,14 +77,12 @@ const ProjectCard = ({ image, link, title }) => {
             </div>
 
             {/* Mobile card info */}
-            <div className='flex items-center justify-between gap-4 p-5 sm:hidden'>
-                <div>
-                    <h2 className='font-para text-2xl uppercase leading-none text-neutral-900'>{title}</h2>
-                    <p className='mt-2 text-xs uppercase tracking-[0.16em] text-neutral-500'>
-                        E-commerce • munsibazar.shop
-                    </p>
-                </div>
-                <span className='shrink-0 rounded-full bg-black px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white'>
+            <div className='p-3 sm:hidden'>
+                <h2 className='font-para text-base uppercase leading-tight text-neutral-900'>{title}</h2>
+                <p className='mt-1 text-[9px] uppercase tracking-[0.14em] text-neutral-500'>
+                    E-commerce
+                </p>
+                <span className='mt-3 block rounded-full bg-black py-2 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-white'>
                     Visit ↗
                 </span>
             </div>
