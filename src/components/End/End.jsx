@@ -45,13 +45,15 @@ const End = ({ scrollInstanceRef }) => {
             href="https://wa.me/8801920409685?text=Hello%20Fuwad%2C%20I%20want%20to%20work%20with%20you."
             target="_blank"
             rel="noopener noreferrer"
-          >WhatsApp</a>
-          <a href="https://github.com/taffuwad" target="_blank" rel="noopener noreferrer">GitHub</a>
+          >Whatsapp</a>
+          <a href="#home">LinkedIn</a>
+          <a href="#home">GitHub</a>
+          <a href="#home">Facebook</a>
         </div>
       </div>
 
       <div className="footer-bottom footer-reveal">
-        <span>© 2026 | EGURU</span>
+        <span>© 2026 | Eguru</span>
         <span>Privacy Policy | fuwadtalukderdev@gmail.com</span>
         <span>Fuwad Talukder</span>
       </div>

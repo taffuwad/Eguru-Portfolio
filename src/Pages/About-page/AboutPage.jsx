@@ -150,7 +150,7 @@ export function AboutPage() {
                       I'M Fuwad Talukder
                     </span>
                     <span className="at2 block whitespace-nowrap">
-                      a Full-stack developer
+                      a Frontend developer
                     </span>
                   </h1>
 

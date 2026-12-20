@@ -11,7 +11,7 @@ const WEB3FORMS_ACCESS_KEY = "436a60b3-c4fa-4ce0-b984-15bedd77e7c3";
 const TOP_TITLE = "LET'S WORK";
 
 /* ------------------------------------------------------------------ */
-/*  Wheel + hamster — replaces the “O” in “TOGETHER”                  */
+/*  Wheel + hamster — replaces the “O” in “TO GATHER”                  */
 /* ------------------------------------------------------------------ */
 function WheelHamster({ innerRef }) {
   return (
@@ -302,10 +302,10 @@ export default function Contact({ scrollInstance = null }) {
 
         <div className="box">
 
-          <h1 aria-label="TOGETHER" ref={line2Ref}>
+          <h1 aria-label="TO GATHER" ref={line2Ref}>
             <span aria-hidden="true">T</span>
             <WheelHamster innerRef={wheelRef} />
-            <span aria-hidden="true">GETHER</span>
+            <span aria-hidden="true">{"\u00A0"}GATHER</span>
           </h1>
         </div>
       </div>
