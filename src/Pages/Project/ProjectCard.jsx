@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const ProjectCard = ({ image, link, title }) => {
+const ProjectCard = ({ image, link, title, category = 'E-commerce', demo = false, fill = false }) => {
     const cardRef = useRef(null)
     const visitRef = useRef(null)
     const target = useRef({ x: 0, y: 0 })
@@ -57,13 +57,13 @@ const ProjectCard = ({ image, link, title }) => {
             aria-label={`Visit ${title} website`}
             onMouseMove={handleMouseMove}
             onMouseEnter={handleMouseEnter}
-            className='mainCard group relative z-20 block w-full overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.18)] transition-all duration-500 sm:rounded-none sm:bg-transparent sm:shadow-none sm:hover:rounded-[70px] lg:cursor-none'
+            className={`mainCard group relative z-20 block w-full overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.18)] sm:rounded-none sm:bg-transparent sm:shadow-none lg:cursor-none ${fill ? 'lg:h-full' : ''}`}
         >
-            <div className='relative aspect-[16/9] w-full overflow-hidden'>
+            <div className={`project-media relative aspect-[16/9] w-full overflow-hidden ${fill ? 'lg:aspect-auto lg:h-full' : ''}`}>
                 <img
                     className='pCard h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]'
                     src={image}
-                    alt={`${title} — Three Piece | Panjabi`}
+                    alt={title}
                 />
                 {/* Cursor-following VISIT label (desktop / hover devices) */}
                 <span
@@ -76,12 +76,19 @@ const ProjectCard = ({ image, link, title }) => {
                 </span>
             </div>
 
+            {/* Desktop title */}
+            <div className='pointer-events-none absolute bottom-0 left-0 z-10 hidden p-8 lg:block'>
+                <span className='rounded-full bg-black/85 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.22em] text-white'>
+                    {title}{demo ? ' — Demo' : ''}
+                </span>
+            </div>
+
             {/* Mobile card info */}
             <div className='flex items-center justify-between gap-4 p-5 sm:hidden'>
                 <div>
                     <h2 className='font-para text-2xl uppercase leading-none text-neutral-900'>{title}</h2>
                     <p className='mt-2 text-xs uppercase tracking-[0.16em] text-neutral-500'>
-                        E-commerce • munsibazar.shop
+                        {category}{demo ? ' • Demo' : ' • munsibazar.shop'}
                     </p>
                 </div>
                 <span className='shrink-0 rounded-full bg-black px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white'>
