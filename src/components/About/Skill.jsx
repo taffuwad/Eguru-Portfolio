@@ -254,28 +254,28 @@ function Skill() {
     const { width, height } = container.getBoundingClientRect();
     if (!width || !height) return;
 
-    const [top, left, right, floor] = wallsRef.current;
-    if (!floor) return;
-
+    // Rebuild walls at the new size (setVertices with absolute coords
+    // misplaces them, which let balls sink below the floor).
+    const wallOpts = { isStatic: true, friction: 0.35, restitution: 0.25 };
     const T = 120;
-    Body.setPosition(top,   { x: width / 2, y: -T / 2 });
-    Body.setPosition(left,  { x: -T / 2, y: height / 2 });
-    Body.setPosition(right, { x: width + T / 2, y: height / 2 });
-    Body.setPosition(floor, { x: width / 2, y: height + T / 2 });
+    Composite.remove(engine.world, wallsRef.current);
+    const walls = [
+      Bodies.rectangle(width / 2, -T / 2, width + T * 4, T, wallOpts),
+      Bodies.rectangle(-T / 2, height / 2, T, height * 4, wallOpts),
+      Bodies.rectangle(width + T / 2, height / 2, T, height * 4, wallOpts),
+      Bodies.rectangle(width / 2, height + T / 2, width + T * 4, T, wallOpts),
+    ];
+    Composite.add(engine.world, walls);
+    wallsRef.current = walls;
 
-    Body.setVertices(top,   Bodies.rectangle(width / 2, -T / 2, width + T * 4, T).vertices);
-    Body.setVertices(floor, Bodies.rectangle(width / 2, height + T / 2, width + T * 4, T).vertices);
-    Body.setVertices(left,  Bodies.rectangle(-T / 2, height / 2, T, height * 4).vertices);
-    Body.setVertices(right, Bodies.rectangle(width + T / 2, height / 2, T, height * 4).vertices);
-
-    /* keep chips inside new bounds */
+    /* keep every ball fully inside the box */
     for (const id in bodiesRef.current) {
       const b = bodiesRef.current[id];
-      if (b.position.x < 30 || b.position.x > width - 30 || b.position.y > height - 20) {
-        Body.setPosition(b, {
-          x: Math.min(width - 60, Math.max(60, b.position.x)),
-          y: Math.min(height - 40, Math.max(40, b.position.y)),
-        });
+      const r = b.circleRadius || 42;
+      const nx = Math.min(width - r, Math.max(r, b.position.x));
+      const ny = Math.min(height - r, Math.max(r, b.position.y));
+      if (nx !== b.position.x || ny !== b.position.y) {
+        Body.setPosition(b, { x: nx, y: ny });
         Body.setVelocity(b, { x: 0, y: 0 });
       }
     }
