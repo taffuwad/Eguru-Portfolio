@@ -123,7 +123,9 @@ function Skill() {
 
     /* --- skill bodies --- */
     const entries = Object.entries(chipRefs.current);
-    const cols = Math.max(2, Math.floor(width / 170));
+    const firstEl = entries[0]?.[1];
+    const ball = firstEl?.offsetWidth || 84;
+    const cols = Math.max(2, Math.floor(width / (ball + 14)));
     const colGap = width / cols;
 
     entries.forEach(([id, el], i) => {
@@ -133,8 +135,8 @@ function Skill() {
       const row = Math.floor(i / cols);
 
       // Spawn inside the container at the top so they tumble down onto the floor
-      const x = colGap * col + colGap / 2 + (Math.random() - 0.5) * 30;
-      const y = 35 + row * (h + 16) + Math.random() * 20;
+      const x = colGap * col + colGap / 2 + (Math.random() - 0.5) * 16;
+      const y = Math.min(height - h, 35 + row * (h + 10) + Math.random() * 12);
 
       const body = Bodies.circle(x, y, Math.min(w, h) / 2, {
         friction: 0.3,
