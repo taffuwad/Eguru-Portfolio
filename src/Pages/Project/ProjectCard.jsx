@@ -59,7 +59,7 @@ const ProjectCard = ({ image, link, title }) => {
             onMouseEnter={handleMouseEnter}
             className='mainCard group relative z-20 block w-full overflow-hidden rounded-[20px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.18)] transition-all duration-500 sm:rounded-none sm:bg-transparent sm:shadow-none sm:hover:rounded-[70px] lg:cursor-none'
         >
-            <div className='relative aspect-[3/4] w-full overflow-hidden sm:aspect-[16/9]'>
+            <div className='relative aspect-[16/9] w-full overflow-hidden'>
                 <img
                     className='pCard h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]'
                     src={image}
