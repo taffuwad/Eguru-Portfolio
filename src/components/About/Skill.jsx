@@ -17,6 +17,9 @@ const SKILLS = [
   { id: "node",       name: "Node.js",           category: "backend", icon: "https://cdn.simpleicons.org/nodedotjs"  },
   { id: "express",    name: "Express.js",        category: "backend", icon: "https://cdn.simpleicons.org/express"  },
   { id: "mongodb",    name: "MongoDB",           category: "backend", icon: "https://cdn.simpleicons.org/mongodb"  },
+  { id: "supabase",   name: "Supabase",          category: "backend", icon: "https://cdn.simpleicons.org/supabase" },
+  { id: "firebase",   name: "Firebase",          category: "backend", icon: "https://cdn.simpleicons.org/firebase" },
+  { id: "sql",        name: "SQL",               category: "backend", icon: "https://cdn.simpleicons.org/mysql" },
   // Animation & interaction
   { id: "gsap",       name: "GSAP",              category: "motion", icon: "https://cdn.simpleicons.org/greensock"   },
   { id: "locomotive", name: "Locomotive Scroll", category: "motion", icon: "https://github.com/locomotivemtl.png", round: true   },
