@@ -60,7 +60,7 @@ const Projects = () => {
           <h2 className='font-main lg:text-[9.5vw] text-7xl uppercase'>Projects</h2>
         </div>
         <div className='lol relative z-10'>
-          <div className='hero w-full aspect-[16/9] mb-4'>
+          <div className='hero w-full mb-4'>
             <ProjectCard
               image={munsiBazar}
               link='https://munsibazar.shop/'
