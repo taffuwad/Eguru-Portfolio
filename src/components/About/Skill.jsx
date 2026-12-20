@@ -8,45 +8,45 @@ import "./Skill.css";
 
 const SKILLS = [
   // Frontend
-  { id: "html5",      name: "HTML5",             category: "frontend", icon: "https://cdn.simpleicons.org/html5/white" },
-  { id: "css3",       name: "CSS3",              category: "frontend", icon: "https://cdn.simpleicons.org/css/white" },
-  { id: "tailwind",   name: "Tailwind CSS",      category: "frontend", icon: "https://cdn.simpleicons.org/tailwindcss/white" },
-  { id: "javascript", name: "JavaScript",        category: "frontend", icon: "https://cdn.simpleicons.org/javascript/white" },
-  { id: "react",      name: "React.js",          category: "frontend", icon: "https://cdn.simpleicons.org/react/white" },
+  { id: "html5",      name: "HTML5",             category: "frontend", icon: "https://cdn.simpleicons.org/html5" },
+  { id: "css3",       name: "CSS3",              category: "frontend", icon: "https://cdn.simpleicons.org/css" },
+  { id: "tailwind",   name: "Tailwind CSS",      category: "frontend", icon: "https://cdn.simpleicons.org/tailwindcss" },
+  { id: "javascript", name: "JavaScript",        category: "frontend", icon: "https://cdn.simpleicons.org/javascript" },
+  { id: "react",      name: "React.js",          category: "frontend", icon: "https://cdn.simpleicons.org/react" },
   // Backend
-  { id: "node",       name: "Node.js",           category: "backend", icon: "https://cdn.simpleicons.org/nodedotjs/white"  },
-  { id: "express",    name: "Express.js",        category: "backend", icon: "https://cdn.simpleicons.org/express/white"  },
-  { id: "mongodb",    name: "MongoDB",           category: "backend", icon: "https://cdn.simpleicons.org/mongodb/white"  },
+  { id: "node",       name: "Node.js",           category: "backend", icon: "https://cdn.simpleicons.org/nodedotjs"  },
+  { id: "express",    name: "Express.js",        category: "backend", icon: "https://cdn.simpleicons.org/express"  },
+  { id: "mongodb",    name: "MongoDB",           category: "backend", icon: "https://cdn.simpleicons.org/mongodb"  },
   // Animation & interaction
-  { id: "gsap",       name: "GSAP",              category: "motion", icon: "https://cdn.simpleicons.org/greensock/white"   },
+  { id: "gsap",       name: "GSAP",              category: "motion", icon: "https://cdn.simpleicons.org/greensock"   },
   { id: "locomotive", name: "Locomotive Scroll", category: "motion"   },
   { id: "lenis",      name: "Lenis",             category: "motion"   },
-  { id: "matterjs",   name: "Matter.js",         category: "motion", icon: "https://cdn.simpleicons.org/matterdotjs/white"   },
+  { id: "matterjs",   name: "Matter.js",         category: "motion", icon: "https://cdn.simpleicons.org/matterdotjs"   },
 
     //ai tecnolagy
   { id: "Prompt Enginnering",   name: "Prompt Enginnering",         category: "ai"   },
   { id: "Context Enginnering",  name: "Context Enginnering",        category: "ai"   },
   { id: "Ai Automation",        name: "Ai Automation",              category: "Automation"   },
   { id: "Ai Agent",             name: "Ai Agent",                   category: "Automation"   },
-  { id: "Claude",               name: "Claude",                     category: "AI", icon: "https://cdn.simpleicons.org/claude/white" },
-  { id: "Claude Code",          name: "Claude Code",                category: "AI", icon: "https://cdn.simpleicons.org/anthropic/white" },
-  { id: "CodeX",                name: "CodeX",                      category: "AI", icon: "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg", invert: true },
-  { id: "Gemini",               name: "gemini",                     category: "AI", icon: "https://cdn.simpleicons.org/googlegemini/white" },
-  { id: "GitHub-Co-pilot",      name: "GitHub-Co-pilot",            category: "AI", icon: "https://cdn.simpleicons.org/githubcopilot/white" },
+  { id: "Claude",               name: "Claude",                     category: "AI", icon: "https://cdn.simpleicons.org/claude" },
+  { id: "Claude Code",          name: "Claude Code",                category: "AI", icon: "https://cdn.simpleicons.org/anthropic" },
+  { id: "CodeX",                name: "CodeX",                      category: "AI", icon: "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg" },
+  { id: "Gemini",               name: "gemini",                     category: "AI", icon: "https://cdn.simpleicons.org/googlegemini" },
+  { id: "GitHub-Co-pilot",      name: "GitHub-Co-pilot",            category: "AI", icon: "https://cdn.simpleicons.org/githubcopilot" },
 
-  { id: "Grok",                 name: "Grok",                       category: "AI", icon: "https://cdn.simpleicons.org/x/white" },
-  { id: "DeepSeek",             name: "DeepSeek",                   category: "AI", icon: "https://cdn.simpleicons.org/deepseek/white" },
-  { id: "Kimi k3",              name: "Kimi k3",                    category: "AI", icon: "https://cdn.simpleicons.org/kimi/white" },
-  { id: "Flow AI",              name: "flow AI",                    category: "AI", icon: "https://cdn.simpleicons.org/google/white" },
+  { id: "Grok",                 name: "Grok",                       category: "AI", icon: "https://cdn.simpleicons.org/x" },
+  { id: "DeepSeek",             name: "DeepSeek",                   category: "AI", icon: "https://cdn.simpleicons.org/deepseek" },
+  { id: "Kimi k3",              name: "Kimi k3",                    category: "AI", icon: "https://cdn.simpleicons.org/kimi" },
+  { id: "Flow AI",              name: "flow AI",                    category: "AI", icon: "https://cdn.simpleicons.org/google" },
   { id: "Neno Banana",          name: "Neno Banana",                category: "AI" },
-  { id: "Chat GPT",             name: "Chat GPT",                   category: "AI", icon: "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg", invert: true },
+  { id: "Chat GPT",             name: "Chat GPT",                   category: "AI", icon: "https://cdn.jsdelivr.net/npm/simple-icons@11/icons/openai.svg" },
 
   //Tools------------------
   { id: "VS Code",          name: "VS Code",             category: "Tool", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
-  { id: "Curser",           name: "Curser",              category: "Tool", icon: "https://cdn.simpleicons.org/cursor/white" },
+  { id: "Curser",           name: "Curser",              category: "Tool", icon: "https://cdn.simpleicons.org/cursor" },
   { id: "Antigrevity",      name: "Antigrevity",         category: "Tool" },
-  { id: "Git",              name: "git",                 category: "Tool", icon: "https://cdn.simpleicons.org/git/white" },
-  { id: "Git-Hub",          name: "Git-Hub",             category: "Tool", icon: "https://cdn.simpleicons.org/github/white" },
+  { id: "Git",              name: "git",                 category: "Tool", icon: "https://cdn.simpleicons.org/git" },
+  { id: "Git-Hub",          name: "Git-Hub",             category: "Tool", icon: "https://cdn.simpleicons.org/github" },
 
 ];
 
@@ -387,7 +387,7 @@ function Skill() {
             role="img"
           >
             {skill.icon ? (
-              <img className={`chip__icon${skill.invert ? " chip__icon--invert" : ""}`} src={skill.icon} alt="" aria-hidden="true" loading="lazy" draggable="false" />
+              <img className="chip__icon" src={skill.icon} alt="" aria-hidden="true" loading="lazy" draggable="false" />
             ) : (
               <svg className="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={FALLBACK_ICONS[skill.id] || "M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2z"} />

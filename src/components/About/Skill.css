@@ -79,9 +79,9 @@
   height: 84px;
   padding: 0;
   border-radius: 50%;
-  background: #171513;
-  border: 1px solid rgba(23, 21, 19, 0.12);
-  color: #f5efe5;
+  background: #ffffff;
+  border: 1px solid rgba(23, 21, 19, 0.14);
+  color: #171513;
   font-family: var(--font-main, 'main-font', sans-serif);
   font-size: 0.88rem;
   font-weight: 500;
@@ -115,10 +115,6 @@
   pointer-events: none;
 }
 
-.chip__icon--invert {
-  filter: invert(1);
-}
-
 @media (max-width: 640px) {
   .chip {
     width: 62px;
@@ -135,14 +131,14 @@
 }
 
 .chip:hover {
-  background: #1f2225;
+  background: #f7f7f7;
   border-color: rgba(59, 123, 166, 0.45);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
 .chip--drag {
   cursor: grabbing;
-  background: #000000;
+  background: #ffffff;
   border-color: var(--accent);
   box-shadow:
     0 14px 28px rgba(0, 0, 0, 0.22),
