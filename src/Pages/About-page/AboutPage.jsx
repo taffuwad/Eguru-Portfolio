@@ -150,18 +150,18 @@ export function AboutPage() {
                       I'M Fuwad Talukder
                     </span>
                     <span className="at2 block whitespace-nowrap">
-                      a Frontend developer
+                      a Full-stack developer
                     </span>
                   </h1>
 
                   <div className="about-copy max-w-[62ch] space-y-[1.5em] text-[clamp(0.95rem,1.15vw,1.1rem)] leading-[1.65] text-[#f2f2f0] [&>p]:m-0 min-[1024px]:max-w-[52ch]">
                       <p>
-                        His work turns imagination into interactive experiences,
+                        My work turns imagination into interactive experiences,
                         translating an idea into websites built on thoughtful design,
                         clean code and creative motion.
                       </p>
                       <p>
-                        His approach is rooted in a simple belief: a website should not
+                        My approach is rooted in a simple belief: a website should not
                         just look good — it should feel alive.
                       </p>
                       <p>
@@ -172,19 +172,19 @@ export function AboutPage() {
                         user journey.
                       </p>
                       <p>
-                        He works across the full build — interface and experience on the
+                        I work across the full build — interface and experience on the
                         front end, systems and data behind it — crafting motion with the
                         same care as the code that carries it.
                       </p>
                       <p>
-                        He helps businesses create websites that capture attention,
+                        I help businesses create websites that capture attention,
                         deliver smoother user experiences, and turn visitors into
                         potential customers.
                       </p>
                       <p>
-                        His practice has since extended into AI — prompt and context
+                        My practice has since extended into AI — prompt and context
                         engineering, automation and agents that simplify repetitive
-                        tasks and save valuable time. Driven by curiosity, he treats
+                        tasks and save valuable time. Driven by curiosity, I treat
                         every project as an opportunity to experiment, explore, and
                         create something people remember.
                       </p>
