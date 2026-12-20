@@ -106,13 +106,11 @@
   opacity: 1;
 }
 
-.chip__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.9;
+.chip__icon {
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  pointer-events: none;
 }
 
 .chip__label {

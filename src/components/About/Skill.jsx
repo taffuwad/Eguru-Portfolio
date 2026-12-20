@@ -8,45 +8,45 @@ import "./Skill.css";
 
 const SKILLS = [
   // Frontend
-  { id: "html5",      name: "HTML5",             category: "frontend" },
-  { id: "css3",       name: "CSS3",              category: "frontend" },
-  { id: "tailwind",   name: "Tailwind CSS",      category: "frontend" },
-  { id: "javascript", name: "JavaScript",        category: "frontend" },
-  { id: "react",      name: "React.js",          category: "frontend" },
+  { id: "html5",      name: "HTML5",             category: "frontend", icon: "https://cdn.simpleicons.org/html5/white" },
+  { id: "css3",       name: "CSS3",              category: "frontend", icon: "https://cdn.simpleicons.org/css/white" },
+  { id: "tailwind",   name: "Tailwind CSS",      category: "frontend", icon: "https://cdn.simpleicons.org/tailwindcss/white" },
+  { id: "javascript", name: "JavaScript",        category: "frontend", icon: "https://cdn.simpleicons.org/javascript/white" },
+  { id: "react",      name: "React.js",          category: "frontend", icon: "https://cdn.simpleicons.org/react/white" },
   // Backend
-  { id: "node",       name: "Node.js",           category: "backend"  },
-  { id: "express",    name: "Express.js",        category: "backend"  },
-  { id: "mongodb",    name: "MongoDB",           category: "backend"  },
+  { id: "node",       name: "Node.js",           category: "backend", icon: "https://cdn.simpleicons.org/nodedotjs/white"  },
+  { id: "express",    name: "Express.js",        category: "backend", icon: "https://cdn.simpleicons.org/express/white"  },
+  { id: "mongodb",    name: "MongoDB",           category: "backend", icon: "https://cdn.simpleicons.org/mongodb/white"  },
   // Animation & interaction
-  { id: "gsap",       name: "GSAP",              category: "motion"   },
+  { id: "gsap",       name: "GSAP",              category: "motion", icon: "https://cdn.simpleicons.org/greensock/white"   },
   { id: "locomotive", name: "Locomotive Scroll", category: "motion"   },
   { id: "lenis",      name: "Lenis",             category: "motion"   },
-  { id: "matterjs",   name: "Matter.js",         category: "motion"   },
+  { id: "matterjs",   name: "Matter.js",         category: "motion", icon: "https://cdn.simpleicons.org/matterdotjs/white"   },
 
     //ai tecnolagy
   { id: "Prompt Enginnering",   name: "Prompt Enginnering",         category: "ai"   },
   { id: "Context Enginnering",  name: "Context Enginnering",        category: "ai"   },
   { id: "Ai Automation",        name: "Ai Automation",              category: "Automation"   },
   { id: "Ai Agent",             name: "Ai Agent",                   category: "Automation"   },
-  { id: "Claude",               name: "Claude",                     category: "AI" },
-  { id: "Claude Code",          name: "Claude Code",                category: "AI" },
+  { id: "Claude",               name: "Claude",                     category: "AI", icon: "https://cdn.simpleicons.org/claude/white" },
+  { id: "Claude Code",          name: "Claude Code",                category: "AI", icon: "https://cdn.simpleicons.org/anthropic/white" },
   { id: "CodeX",                name: "CodeX",                      category: "AI" },
-  { id: "Gemini",               name: "gemini",                     category: "AI" },
-  { id: "GitHub-Co-pilot",      name: "GitHub-Co-pilot",            category: "AI" },
+  { id: "Gemini",               name: "gemini",                     category: "AI", icon: "https://cdn.simpleicons.org/googlegemini/white" },
+  { id: "GitHub-Co-pilot",      name: "GitHub-Co-pilot",            category: "AI", icon: "https://cdn.simpleicons.org/githubcopilot/white" },
 
-  { id: "Grok",                 name: "Grok",                       category: "AI" },
-  { id: "DeepSeek",             name: "DeepSeek",                   category: "AI" },
-  { id: "Kimi k3",              name: "Kimi k3",                    category: "AI" },
-  { id: "Flow AI",              name: "flow AI",                    category: "AI" },
+  { id: "Grok",                 name: "Grok",                       category: "AI", icon: "https://cdn.simpleicons.org/x/white" },
+  { id: "DeepSeek",             name: "DeepSeek",                   category: "AI", icon: "https://cdn.simpleicons.org/deepseek/white" },
+  { id: "Kimi k3",              name: "Kimi k3",                    category: "AI", icon: "https://cdn.simpleicons.org/kimi/white" },
+  { id: "Flow AI",              name: "flow AI",                    category: "AI", icon: "https://cdn.simpleicons.org/google/white" },
   { id: "Neno Banana",          name: "Neno Banana",                category: "AI" },
   { id: "Chat GPT",             name: "Chat GPT",                   category: "AI" },
 
   //Tools------------------
-  { id: "VS Code",          name: "VS Code",             category: "Tool" },
-  { id: "Curser",           name: "Curser",              category: "Tool" },
+  { id: "VS Code",          name: "VS Code",             category: "Tool", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
+  { id: "Curser",           name: "Curser",              category: "Tool", icon: "https://cdn.simpleicons.org/cursor/white" },
   { id: "Antigrevity",      name: "Antigrevity",         category: "Tool" },
-  { id: "Git",              name: "git",                 category: "Tool" },
-  { id: "Git-Hub",          name: "Git-Hub",             category: "Tool" },
+  { id: "Git",              name: "git",                 category: "Tool", icon: "https://cdn.simpleicons.org/git/white" },
+  { id: "Git-Hub",          name: "Git-Hub",             category: "Tool", icon: "https://cdn.simpleicons.org/github/white" },
 
 ];
 
@@ -373,7 +373,13 @@ function Skill() {
             data-category={skill.category}
             data-skill-id={skill.id}
           >
-            <span className="chip__dot" aria-hidden="true" />
+            {skill.icon ? (
+              <img className="chip__icon" src={skill.icon} alt="" aria-hidden="true" loading="lazy" draggable="false" />
+            ) : (
+              <svg className="chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2zm7 11l.9 2.6L22.5 16.5l-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13zM5 15l.7 2 2 .7-2 .7L5 20.4l-.7-2-2-.7 2-.7L5 15z" />
+              </svg>
+            )}
             <span className="chip__label">{skill.name}</span>
           </div>
         ))}
