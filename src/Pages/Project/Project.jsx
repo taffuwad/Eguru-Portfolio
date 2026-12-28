@@ -7,7 +7,7 @@ import Navbar from '../../components/Navbar/Navbar'
 import End from '../../components/End/End'
 
 import munsiBazar from '../../assets/display-ui-images/09-munsi-bazar.webp'
-import kaporiq from '../../assets/display-ui-images/10-kaporiq.webp'
+import kaporiq from '../../assets/display-ui-images/10-kaporiq-v2.webp'
 import formaEstate from '../../assets/display-ui-images/01-forma-estate-aesthetic-3x4.avif'
 import southOscer from '../../assets/display-ui-images/02-south-oscer-aesthetic-3x4.avif'
 import crisp from '../../assets/display-ui-images/04-crisp-barber-aesthetic-3x4.avif'
