@@ -88,7 +88,7 @@ const ProjectCard = ({ image, link, title, category = 'E-commerce', demo = false
                 <div>
                     <h2 className='font-para text-2xl uppercase leading-none text-neutral-900'>{title}</h2>
                     <p className='mt-2 text-xs uppercase tracking-[0.16em] text-neutral-500'>
-                        {category}{demo ? ' • Demo' : ' • munsibazar.shop'}
+                        {category}{demo ? ' • Demo' : ` • ${new URL(link).hostname}`}
                     </p>
                 </div>
                 <span className='shrink-0 rounded-full bg-black px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white'>
