@@ -8,6 +8,7 @@ import End from '../../components/End/End'
 
 import munsiBazar from '../../assets/display-ui-images/09-munsi-bazar.webp'
 import kaporiq from '../../assets/display-ui-images/10-kaporiq-v2.webp'
+import burgerXpress from '../../assets/display-ui-images/11-burger-xpress.webp'
 import formaEstate from '../../assets/display-ui-images/01-forma-estate-aesthetic-3x4.avif'
 import southOscer from '../../assets/display-ui-images/02-south-oscer-aesthetic-3x4.avif'
 import crisp from '../../assets/display-ui-images/04-crisp-barber-aesthetic-3x4.avif'
@@ -18,6 +19,7 @@ import './Project.css'
 const projects = [
   { image: munsiBazar, link: 'https://munsibazar.shop/', title: 'Munsi Bazar', category: 'E-commerce', demo: false },
   { image: kaporiq, link: 'https://kaporiq.pages.dev/', title: 'Kaporiq', category: 'E-commerce', demo: false },
+  { image: burgerXpress, link: 'https://burger-xpress.pages.dev/', title: 'Burger Xpress', category: 'Restaurant', demo: false },
   { image: formaEstate, link: '#', title: 'Forma Estate', category: 'Real Estate', demo: true },
   { image: southOscer, link: '#', title: 'SouthOscer', category: 'Gym', demo: true },
   { image: crisp, link: '#', title: 'Crisp', category: 'Barbershop', demo: true },
